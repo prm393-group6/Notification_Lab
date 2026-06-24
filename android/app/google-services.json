@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "158761859855",
+    "project_id": "fir-notification-6c426",
+    "storage_bucket": "fir-notification-6c426.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:158761859855:android:e0ec3305cccade010cdc7a",
+        "android_client_info": {
+          "package_name": "app.src.main"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDxTeEcp0ghL_WdLnTJFV4PLmSJqb4EW8k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
