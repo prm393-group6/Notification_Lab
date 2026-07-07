@@ -1,4 +1,4 @@
-# demo_noti
+# notification
 
 A new Flutter project.
 

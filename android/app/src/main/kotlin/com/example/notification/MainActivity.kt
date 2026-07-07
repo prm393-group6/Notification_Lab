@@ -1,4 +1,4 @@
-package com.example.demo_noti
+package com.example.lab10
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -1,6 +1,6 @@
 {
-    "name": "demo_noti",
-    "short_name": "demo_noti",
+    "name": "notification",
+    "short_name": "notification",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

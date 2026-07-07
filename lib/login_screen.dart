@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'database_helper.dart';
-import 'main.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -11,39 +10,36 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final TextEditingController _usernameController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
-  bool _isLoading = false;
 
-  void _handleLogin() async {
-    setState(() => _isLoading = true);
+  Future<void> _handleLogin() async {
 
-    String username = _usernameController.text.trim();
-    String password = _passwordController.text.trim();
+    await FirebaseMessaging.instance.requestPermission();
 
-    var user = await DatabaseHelper.instance.loginUser(username, password);
+    String? token =
+    await FirebaseMessaging.instance.getToken();
 
-    setState(() => _isLoading = false);
-
-    if (user != null) {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setBool('isLoggedIn', true);
-      await prefs.setString('fullName', user['fullName']);
-
-      if (!mounted) return;
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) => const HomeScreen()),
-      );
-    } else {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Sai tài khoản hoặc mật khẩu! (Dùng: admin / 123456)'),
-          backgroundColor: Colors.red,
-        ),
-      );
+    if (token == null) {
+      return;
     }
+
+    await Supabase.instance.client
+        .from("user_tokens")
+        .insert({
+      "user_id": 1,
+      "token": token,
+    });
+
+    print(token);
+
+  }
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
   }
 
   @override
@@ -52,79 +48,73 @@ class _LoginScreenState extends State<LoginScreen> {
       backgroundColor: Colors.white,
       body: Center(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(30.0),
+          padding: const EdgeInsets.all(24.0),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Icon(Icons.sports_soccer, size: 100, color: Colors.orange),
-              const SizedBox(height: 20),
+              const Icon(
+                Icons.sports_volleyball,
+                size: 80,
+                color: Colors.orange,
+              ),
+              const SizedBox(height: 24),
               const Text(
-                'LACEUP',
+                'Đăng nhập',
+                textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 32,
+                  fontSize: 28,
                   fontWeight: FontWeight.bold,
                   color: Colors.purple,
                 ),
               ),
-              const SizedBox(height: 40),
+              const SizedBox(height: 32),
               TextField(
-                controller: _usernameController,
+                controller: _emailController,
+                keyboardType: TextInputType.emailAddress,
                 decoration: InputDecoration(
-                  labelText: 'Tài khoản',
-                  prefixIcon: const Icon(Icons.person, color: Colors.orange),
+                  labelText: 'Email',
+                  prefixIcon: const Icon(Icons.email_outlined, color: Colors.orange),
                   focusedBorder: OutlineInputBorder(
-                    borderSide: const BorderSide(
-                      color: Colors.purple,
-                      width: 2,
-                    ),
-                    borderRadius: BorderRadius.circular(10),
+                    borderSide: const BorderSide(color: Colors.purple, width: 2),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                 ),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 16),
               TextField(
                 controller: _passwordController,
                 obscureText: true,
                 decoration: InputDecoration(
                   labelText: 'Mật khẩu',
-                  prefixIcon: const Icon(Icons.lock, color: Colors.orange),
+                  prefixIcon: const Icon(Icons.lock_outline, color: Colors.orange),
                   focusedBorder: OutlineInputBorder(
-                    borderSide: const BorderSide(
-                      color: Colors.purple,
-                      width: 2,
-                    ),
-                    borderRadius: BorderRadius.circular(10),
+                    borderSide: const BorderSide(color: Colors.purple, width: 2),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                 ),
               ),
-              const SizedBox(height: 30),
-              SizedBox(
-                width: double.infinity,
-                height: 50,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.orange,
-                    foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
+              const SizedBox(height: 32),
+              ElevatedButton(
+                onPressed: _handleLogin,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.orange,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
                   ),
-                  onPressed: _isLoading ? null : _handleLogin,
-                  child: _isLoading
-                      ? const CircularProgressIndicator(color: Colors.white)
-                      : const Text(
-                          'ĐĂNG NHẬP',
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
+                  elevation: 2,
+                ),
+                child: const Text(
+                  'Login',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
               ),
             ],

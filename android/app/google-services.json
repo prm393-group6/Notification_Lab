@@ -1,26 +1,44 @@
 {
   "project_info": {
-    "project_number": "158761859855",
-    "project_id": "fir-notification-6c426",
-    "storage_bucket": "fir-notification-6c426.firebasestorage.app"
+    "project_number": "690490262213",
+    "project_id": "lab10-640f7",
+    "storage_bucket": "lab10-640f7.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:158761859855:android:e0ec3305cccade010cdc7a",
+        "mobilesdk_app_id": "1:690490262213:android:679f8b3867b2e99983e6ac",
         "android_client_info": {
-          "package_name": "app.src.main"
+          "package_name": "com.example.lab10"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "690490262213-rtipdn36d4laeokqv0s2jct0fn31963u.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.lab10",
+            "certificate_hash": "e95bc96c063815c5acd53b38a731b3bde7fd00be"
+          }
+        },
+        {
+          "client_id": "690490262213-o5o8ue36s6824qcjntl61jsheq3vmcde.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyDxTeEcp0ghL_WdLnTJFV4PLmSJqb4EW8k"
+          "current_key": "AIzaSyA8AMI95JCJktQKDoeVIQN5fDfuDtAN1Rk"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "690490262213-o5o8ue36s6824qcjntl61jsheq3vmcde.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
